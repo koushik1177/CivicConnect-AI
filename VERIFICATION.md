@@ -1,9 +1,166 @@
-# Final maintenance release verification
+# CivicConnect AI – Project Verification Report
 
-Changes: paginated Gemini discovery and bounded alternative model retries, local production API default, atomic duplicate vote protection, activity-log access control, department guard, zero-coordinate handling, image preview reset, static image nosniff header, Node 22–24 engine declaration and npm test/admin scripts. Existing UI and photos retained.
+## 1. Overview
 
-Checks: backend syntax checks and eight offline AI tests (mock provider, not live Gemini). Archive comparison verifies original upload bytes and source paths. See TEST-RESULTS.txt.
+This document records the available verification evidence, known limitations and remaining testing requirements for CivicConnect AI.
 
-Blocked: npm registry DNS lookup fails in this environment, so dependencies could not be installed or upgraded. Existing lockfiles are retained (except backend engine metadata); known dependency vulnerabilities are not certified fixed. Frontend compilation, live MongoDB/Gemini, browser flows and deployment remain unverified. The unused email notification module is not wired into the application. Department self-registration remains a demo feature and should be restricted before public deployment. AI severity and repair assessments are advisory, not measured accuracy or proof of repair. Geographic duplicate detection is not semantic matching.
+The project includes a Next.js frontend, Express backend, MongoDB database integration and Gemini-powered AI-assisted functionality.
 
-Local acceptance: npm ci and npm audit in both directories; npm test in backend; npm run build in frontend; start both servers with private configuration; test citizen registration, photo upload with and without Gemini, report creation, duplicate voting, admin approval/assignment, department proof upload and resolution, access isolation, and persistence after restart. Rotate previously exposed credentials. Do not publish private complaint images without permission.
+The verification statements below distinguish recorded test results from functionality that still requires independent testing.
+
+## 2. Implemented Improvements
+
+The maintenance release includes the following changes:
+
+- Improved paginated Gemini model discovery.
+- Bounded alternative model retries when models are unavailable.
+- Improved API configuration handling.
+- Atomic duplicate-vote protection.
+- Activity-log access control.
+- Department authorization checks.
+- Correct handling of zero-valued coordinates.
+- Improved image preview reset behavior.
+- Static image response security header.
+- Node.js engine declaration and npm test scripts.
+
+Existing application pages and core workflows were retained.
+
+## 3. Backend Test Results
+
+Recorded automated test results:
+
+| Test | Result |
+|---|---|
+| Valid classification and priority | PASS |
+| Invalid model response rejection | PASS |
+| Same-location distance calculation | PASS |
+| One-degree distance calculation | PASS |
+| Model discovery on 404 | PASS |
+| Paginated discovery and retry handling | PASS |
+| Quota error handling | PASS |
+| Missing API key handling | PASS |
+
+Summary:
+
+- Total tests: 8
+- Passed: 8
+- Failed: 0
+
+The results are documented in `TEST-RESULTS.txt`.
+
+The focused AI test subset is documented in `AI-TEST-RESULTS.txt` and contains 5 recorded passing tests.
+
+These tests use offline or mocked responses. They do not verify live Gemini API communication.
+
+## 4. Frontend Build Verification
+
+A historical successful frontend build log is available at:
+
+`frontend/build_log.txt`
+
+The recorded build includes:
+
+- Next.js compilation.
+- Lint and TypeScript checks.
+- Generation of 19 static pages.
+- Two image optimization warnings.
+
+This log is historical evidence. The current frontend source has not been independently rebuilt as part of this review.
+
+Recommended fresh verification:
+
+```bash
+cd frontend
+npm ci
+npm run build
+```
+
+## 5. Backend Verification
+
+Recorded checks include:
+
+- Backend syntax checks.
+- Eight offline automated tests.
+- Original upload-file comparison.
+
+A fresh backend verification can be performed using:
+
+```bash
+cd backend
+npm ci
+npm test
+```
+
+## 6. Verification Not Yet Independently Completed
+
+The following areas require fresh testing:
+
+| Area | Status |
+|---|---|
+| Live MongoDB connection | Not independently verified |
+| Live Gemini API connection | Not independently verified |
+| Actual image classification | Not independently verified |
+| Frontend browser workflows | Not independently verified |
+| Citizen registration and login | Not independently verified |
+| Admin approval and assignment | Not independently verified |
+| Department resolution workflow | Not independently verified |
+| Persistent data after restart | Not independently verified |
+| Dependency security audit | Pending |
+| Production deployment | Not independently verified |
+
+## 7. Security Considerations
+
+Before public deployment:
+
+1. Keep real environment variables outside Git.
+2. Use strong authentication secrets.
+3. Exclude private user-uploaded images from Git tracking.
+4. Review existing committed upload files for private information.
+5. Restrict department self-registration.
+6. Verify admin and department authorization.
+7. Validate file types and upload sizes.
+8. Use HTTPS and secure production settings.
+9. Run dependency security audits.
+
+If sensitive files have already been committed, adding them to `.gitignore` alone does not remove them from Git history.
+
+## 8. Known Limitations
+
+- AI classification depends on external Gemini API availability.
+- AI severity and repair recommendations are advisory.
+- No measured AI classification accuracy is claimed.
+- Geographic distance checks do not guarantee semantic duplicate detection.
+- The email notification module is not currently wired into the application workflow.
+- Department self-registration remains available for demonstration and should be restricted before public deployment.
+- Live production behavior requires additional testing.
+
+## 9. Final Verification Checklist
+
+The following checks should be completed before declaring the project production-ready:
+
+- [ ] Install backend dependencies.
+- [ ] Run backend tests.
+- [ ] Install frontend dependencies.
+- [ ] Run frontend production build.
+- [ ] Run npm audit in both directories.
+- [ ] Verify MongoDB connection.
+- [ ] Verify Gemini API integration.
+- [ ] Test citizen registration and login.
+- [ ] Test issue reporting and image uploads.
+- [ ] Test duplicate voting prevention.
+- [ ] Test administrator approval and assignment.
+- [ ] Test department progress and resolution.
+- [ ] Verify role-based access control.
+- [ ] Verify database persistence after restart.
+- [ ] Review uploaded files and repository privacy.
+- [ ] Perform browser-based end-to-end testing.
+
+## 10. Conclusion
+
+CivicConnect AI has a documented full-stack implementation with backend offline test coverage and recorded frontend build evidence.
+
+The project includes citizen reporting, AI-assisted validation, community participation, administrator management and department-level resolution workflows.
+
+The recorded tests demonstrate selected application logic, but live integrations, browser workflows, dependency security and production deployment still require independent verification.
+
+The project should not be described as fully production-verified until these remaining checks have been completed.

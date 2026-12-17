@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: valid classification and priority
+ok 1 - valid classification and priority
+  ---
+  duration_ms: 0.780885
+  type: 'test'
+  ...
+# Subtest: reject invalid model response
+ok 2 - reject invalid model response
+  ---
+  duration_ms: 0.261734
+  type: 'test'
+  ...
+# Subtest: distance same location
+ok 3 - distance same location
+  ---
+  duration_ms: 0.241183
+  type: 'test'
+  ...
+# Subtest: distance one degree
+ok 4 - distance one degree
+  ---
+  duration_ms: 0.180992
+  type: 'test'
+  ...
+# Subtest: model discovery on 404
+ok 5 - model discovery on 404
+  ---
+  duration_ms: 1.281558
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 64.174929

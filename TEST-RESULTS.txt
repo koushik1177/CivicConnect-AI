@@ -1,0 +1,65 @@
+v22.16.0
+
+> civic-backend@1.0.0 test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: valid classification and priority
+ok 1 - valid classification and priority
+  ---
+  duration_ms: 0.896971
+  type: 'test'
+  ...
+# Subtest: reject invalid model response
+ok 2 - reject invalid model response
+  ---
+  duration_ms: 0.210357
+  type: 'test'
+  ...
+# Subtest: distance same location
+ok 3 - distance same location
+  ---
+  duration_ms: 0.178388
+  type: 'test'
+  ...
+# Subtest: distance one degree
+ok 4 - distance one degree
+  ---
+  duration_ms: 0.384859
+  type: 'test'
+  ...
+# Subtest: model discovery on 404
+ok 5 - model discovery on 404
+  ---
+  duration_ms: 1.313217
+  type: 'test'
+  ...
+# Subtest: discovery follows pagination and retries unavailable alternatives
+ok 6 - discovery follows pagination and retries unavailable alternatives
+  ---
+  duration_ms: 8.294429
+  type: 'test'
+  ...
+# Subtest: quota errors are surfaced without retrying other models
+ok 7 - quota errors are surfaced without retrying other models
+  ---
+  duration_ms: 0.842559
+  type: 'test'
+  ...
+# Subtest: missing key fails before network request
+ok 8 - missing key fails before network request
+  ---
+  duration_ms: 0.180172
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 88.471387
+Backend syntax checks passed
+Original upload files byte-identical: 21; missing paths: []

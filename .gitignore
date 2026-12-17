@@ -1,0 +1,101 @@
+
+# ==========================================
+# DEPENDENCIES
+# ==========================================
+node_modules/
+.pnpm-store/
+vendor/
+
+# ==========================================
+# ENVIRONMENT VARIABLES & SECRETS
+# ==========================================
+.env
+.env.*
+!.env.example
+!.env.*.example
+!.env.template
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+
+# ==========================================
+# NEXT.JS & FRONTEND BUILD
+# ==========================================
+.next/
+out/
+dist/
+build/
+.turbo/
+.vercel/
+.next-cache/
+
+# ==========================================
+# BACKEND & RUNTIME
+# ==========================================
+coverage/
+.nyc_output/
+*.pid
+*.pid.lock
+pids/
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# ==========================================
+# DATABASE & LOCAL DATA
+# ==========================================
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+
+# ==========================================
+# PYTHON
+# ==========================================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+venv/
+.venv/
+env/
+ENV/
+
+# ==========================================
+# SYSTEM FILES
+# ==========================================
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+Desktop.ini
+
+# ==========================================
+# EDITORS & IDE
+# ==========================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ==========================================
+# TEMPORARY FILES
+# ==========================================
+*.tmp
+*.temp
+*.bak
+*.orig
+.cache/
+tmp/
+temp/

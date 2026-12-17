@@ -1,65 +1,80 @@
-v22.16.0
+CIVICCONNECT AI – BACKEND TEST RESULTS
+======================================
 
-> civic-backend@1.0.0 test
-> node --test tests/*.test.js
+Test Type:
+Backend automated offline tests
 
-TAP version 13
-# Subtest: valid classification and priority
-ok 1 - valid classification and priority
-  ---
-  duration_ms: 0.896971
-  type: 'test'
-  ...
-# Subtest: reject invalid model response
-ok 2 - reject invalid model response
-  ---
-  duration_ms: 0.210357
-  type: 'test'
-  ...
-# Subtest: distance same location
-ok 3 - distance same location
-  ---
-  duration_ms: 0.178388
-  type: 'test'
-  ...
-# Subtest: distance one degree
-ok 4 - distance one degree
-  ---
-  duration_ms: 0.384859
-  type: 'test'
-  ...
-# Subtest: model discovery on 404
-ok 5 - model discovery on 404
-  ---
-  duration_ms: 1.313217
-  type: 'test'
-  ...
-# Subtest: discovery follows pagination and retries unavailable alternatives
-ok 6 - discovery follows pagination and retries unavailable alternatives
-  ---
-  duration_ms: 8.294429
-  type: 'test'
-  ...
-# Subtest: quota errors are surfaced without retrying other models
-ok 7 - quota errors are surfaced without retrying other models
-  ---
-  duration_ms: 0.842559
-  type: 'test'
-  ...
-# Subtest: missing key fails before network request
-ok 8 - missing key fails before network request
-  ---
-  duration_ms: 0.180172
-  type: 'test'
-  ...
-1..8
-# tests 8
-# suites 0
-# pass 8
-# fail 0
-# cancelled 0
-# skipped 0
-# todo 0
-# duration_ms 88.471387
-Backend syntax checks passed
-Original upload files byte-identical: 21; missing paths: []
+Runtime:
+Node.js v22.16.0
+
+Test Command:
+npm test
+
+Test Runner:
+Node.js built-in test runner
+
+Recorded Test Results:
+----------------------
+
+1. Valid classification and priority
+   Status: PASS
+
+2. Reject invalid model response
+   Status: PASS
+
+3. Distance calculation for same location
+   Status: PASS
+
+4. Distance calculation for one-degree difference
+   Status: PASS
+
+5. Model discovery on 404 response
+   Status: PASS
+
+6. Discovery follows pagination and retries unavailable alternatives
+   Status: PASS
+
+7. Quota errors are surfaced without retrying other models
+   Status: PASS
+
+8. Missing API key fails before network request
+   Status: PASS
+
+Test Summary:
+-------------
+
+Total Tests:       8
+Passed:            8
+Failed:            0
+Skipped:           0
+Cancelled:         0
+
+Recorded Duration:
+88.471387 ms
+
+Additional Recorded Checks:
+---------------------------
+
+Backend syntax checks: PASSED
+
+Original upload files byte-identical: 21
+
+Missing original upload paths: 0
+
+Important Notes:
+----------------
+
+1. These are recorded offline automated test results.
+
+2. AI-related tests use mocked provider responses. They do not
+   prove successful communication with the live Gemini API.
+
+3. MongoDB integration, browser-based workflows and production
+   deployment require separate verification.
+
+4. Run the following command to generate fresh results:
+
+   cd backend
+   npm test
+
+Do not treat this historical report as proof of a fresh test run.

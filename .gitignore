@@ -1,101 +1,44 @@
-
-# ==========================================
-# DEPENDENCIES
-# ==========================================
+# Dependencies
 node_modules/
 .pnpm-store/
-vendor/
 
-# ==========================================
-# ENVIRONMENT VARIABLES & SECRETS
-# ==========================================
+# Environment variables and secrets
 .env
 .env.*
 !.env.example
-!.env.*.example
-!.env.template
 
-# Private keys and certificates
-*.pem
-*.key
-*.p12
-*.pfx
-
-# ==========================================
-# NEXT.JS & FRONTEND BUILD
-# ==========================================
+# Build outputs
 .next/
-out/
 dist/
 build/
-.turbo/
-.vercel/
-.next-cache/
+out/
 
-# ==========================================
-# BACKEND & RUNTIME
-# ==========================================
-coverage/
-.nyc_output/
-*.pid
-*.pid.lock
-pids/
-logs/
+# Runtime uploads and user data
+/backend/uploads/
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Logs
 *.log
 npm-debug.log*
 yarn-debug.log*
 pnpm-debug.log*
 
-# ==========================================
-# DATABASE & LOCAL DATA
-# ==========================================
-*.sqlite
-*.sqlite3
-*.db
-*.db-journal
-
-# ==========================================
-# PYTHON
-# ==========================================
-__pycache__/
-*.py[cod]
-*.pyo
-*.pyd
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-.tox/
-.nox/
-venv/
-.venv/
-env/
-ENV/
-
-# ==========================================
-# SYSTEM FILES
-# ==========================================
+# System files
 .DS_Store
-.AppleDouble
-.LSOverride
 Thumbs.db
-Desktop.ini
 
-# ==========================================
-# EDITORS & IDE
-# ==========================================
+# IDE
 .vscode/
 .idea/
-*.swp
-*.swo
-*~
 
-# ==========================================
-# TEMPORARY FILES
-# ==========================================
+# Test coverage
+coverage/
+
+# Temporary files
 *.tmp
 *.temp
-*.bak
-*.orig
-.cache/
-tmp/
-temp/
